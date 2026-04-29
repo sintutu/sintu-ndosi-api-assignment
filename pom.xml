@@ -17,6 +17,7 @@
         <commons-codec.version>1.16.0</commons-codec.version>
         <datafaker.version>2.5.4</datafaker.version>
         <jackson-annotations.version>2.21</jackson-annotations.version>
+        <jackson-databind.version>3.1.2</jackson-databind.version>
         <fmt-maven-plugin.version>2.29</fmt-maven-plugin.version>
         <maven-surefire-plugin.version>3.2.5</maven-surefire-plugin.version>
         <rest-assured.version>6.0.0</rest-assured.version>
@@ -46,11 +47,11 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven-surefire-plugin.version}</version>
 
-                <configuration>
-                    <argLine>
-                        -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
-                    </argLine>
-                </configuration>
+<!--                <configuration>-->
+<!--                    <argLine>-->
+<!--                        -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"-->
+<!--                    </argLine>-->
+<!--                </configuration>-->
             </plugin>
             <!-- Allure report generator -->
             <plugin>
@@ -87,6 +88,13 @@
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-annotations</artifactId>
             <version>${jackson-annotations.version}</version>
+            <scope>compile</scope>
+        </dependency>
+        <!-- Source: https://mvnrepository.com/artifact/tools.jackson.core/jackson-databind -->
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson-databind.version}</version>
             <scope>compile</scope>
         </dependency>
     </dependencies>

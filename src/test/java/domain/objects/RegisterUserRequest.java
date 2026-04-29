@@ -14,7 +14,7 @@ package domain.objects;
 
 import java.util.Objects;
 
-public class RegisterPostRequest {
+public class RegisterUserRequest {
   private String firstName;
   private String lastName;
   private String email;
@@ -22,18 +22,13 @@ public class RegisterPostRequest {
   private String confirmPassword;
   private String groupId;
 
-  public RegisterPostRequest() {}
+  public RegisterUserRequest() {}
 
-  public RegisterPostRequest firstName(String firstName) {
+  public RegisterUserRequest withFirstName(String firstName) {
     this.firstName = firstName;
     return this;
   }
 
-  /**
-   * Get firstName
-   *
-   * @return firstName
-   */
   public String getFirstName() {
     return firstName;
   }
@@ -42,16 +37,11 @@ public class RegisterPostRequest {
     this.firstName = firstName;
   }
 
-  public RegisterPostRequest lastName(String lastName) {
+  public RegisterUserRequest withLastName(String lastName) {
     this.lastName = lastName;
     return this;
   }
 
-  /**
-   * Get lastName
-   *
-   * @return lastName
-   */
   public String getLastName() {
     return lastName;
   }
@@ -60,16 +50,11 @@ public class RegisterPostRequest {
     this.lastName = lastName;
   }
 
-  public RegisterPostRequest email(String email) {
+  public RegisterUserRequest withEmail(String email) {
     this.email = email;
     return this;
   }
 
-  /**
-   * Get email
-   *
-   * @return email
-   */
   public String getEmail() {
     return email;
   }
@@ -78,16 +63,11 @@ public class RegisterPostRequest {
     this.email = email;
   }
 
-  public RegisterPostRequest password(String password) {
+  public RegisterUserRequest withPassword(String password) {
     this.password = password;
     return this;
   }
 
-  /**
-   * Get password
-   *
-   * @return password
-   */
   public String getPassword() {
     return password;
   }
@@ -96,16 +76,11 @@ public class RegisterPostRequest {
     this.password = password;
   }
 
-  public RegisterPostRequest confirmPassword(String confirmPassword) {
+  public RegisterUserRequest withConfirmPassword(String confirmPassword) {
     this.confirmPassword = confirmPassword;
     return this;
   }
 
-  /**
-   * Get confirmPassword
-   *
-   * @return confirmPassword
-   */
   public String getConfirmPassword() {
     return confirmPassword;
   }
@@ -114,16 +89,11 @@ public class RegisterPostRequest {
     this.confirmPassword = confirmPassword;
   }
 
-  public RegisterPostRequest groupId(String groupId) {
+  public RegisterUserRequest withGroupName(String groupId) {
     this.groupId = groupId;
     return this;
   }
 
-  /**
-   * ID of the student group to join
-   *
-   * @return groupId
-   */
   public String getGroupId() {
     return groupId;
   }
@@ -140,7 +110,7 @@ public class RegisterPostRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    RegisterPostRequest registerPostRequest = (RegisterPostRequest) o;
+    RegisterUserRequest registerPostRequest = (RegisterUserRequest) o;
     return Objects.equals(this.firstName, registerPostRequest.firstName)
         && Objects.equals(this.lastName, registerPostRequest.lastName)
         && Objects.equals(this.email, registerPostRequest.email)

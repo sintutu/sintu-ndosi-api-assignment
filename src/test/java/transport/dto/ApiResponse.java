@@ -1,10 +1,15 @@
 package transport.dto;
 
-import java.util.List;
+public class ApiResponse {
 
-public class ApiResponse<T> {
-    private boolean success;
-    private String message;
-    private List<T> data;
-    private String errorCode;
+  private boolean success;
+  private String message;
+
+  public boolean isSuccess() {
+    return success;
+  }
+
+  public String getMessage() {
+    return message;
+  }
 }
