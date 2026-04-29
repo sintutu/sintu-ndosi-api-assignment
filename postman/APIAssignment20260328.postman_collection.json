@@ -1,0 +1,644 @@
+{
+  "info": {
+    "_postman_id": "2841ccbb-6f6d-49ea-aa0c-ca2118730c4e",
+    "name": "APIAssignment20260328",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53068367",
+    "_collection_link": "https://go.postman.co/collection/53068367-2841ccbb-6f6d-49ea-aa0c-ca2118730c4e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get API Info",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.globals.set(\"baseUri\",\"https://ndosiautomation.co.za/APIDEV\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUri}}",
+          "host": [
+            "{{baseUri}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Groups",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const data = pm.response.json().data;",
+              "const group = data.find(item => item.Name === \"Group A\");",
+              "",
+              "if (group) {",
+              "    pm.collectionVariables.set(\"groupId\", group.Id);",
+              "    console.log(\"Group A Id:\", group.Id);",
+              "} else {",
+              "    console.warn(\"Group A not found in response\");",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUri}}/groups",
+          "host": [
+            "{{baseUri}}"
+          ],
+          "path": [
+            "groups"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Get Groups",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUri}}/groups",
+              "host": [
+                "{{baseUri}}"
+              ],
+              "path": [
+                "groups"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": ":status",
+              "value": 200
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-allow-methods",
+              "value": "GET, POST, PUT, DELETE, OPTIONS"
+            },
+            {
+              "key": "access-control-allow-headers",
+              "value": "Content-Type, Authorization, X-Requested-With"
+            },
+            {
+              "key": "access-control-max-age",
+              "value": "3600"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-store, no-cache, must-revalidate, max-age=0, post-check=0,pre-check=0"
+            },
+            {
+              "key": "pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "expires",
+              "value": "Thu, 01 Jan 1970 00:00:00 GMT"
+            },
+            {
+              "key": "content-length",
+              "value": "659"
+            },
+            {
+              "key": "content-encoding",
+              "value": "br"
+            },
+            {
+              "key": "vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "date",
+              "value": "Sat, 28 Mar 2026 13:48:55 GMT"
+            },
+            {
+              "key": "server",
+              "value": "LiteSpeed"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "1; mode=block"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "alt-svc",
+              "value": "h3=\":443\"; ma=2592000, h3-29=\":443\"; ma=2592000, h3-Q050=\":443\"; ma=2592000, h3-Q046=\":443\"; ma=2592000, h3-Q043=\":443\"; ma=2592000, quic=\":443\"; ma=2592000; v=\"43,46\""
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"success\": true,\n    \"message\": \"Active groups retrieved successfully\",\n    \"data\": [\n        {\n            \"Id\": \"5328c91e-fc40-11f0-8e00-5000e6331276\",\n            \"Name\": \"1st Group 2026\",\n            \"Description\": \"First cohort of students for 2026\",\n            \"Year\": 2026,\n            \"StartDate\": \"2026-01-01\",\n            \"MaxCapacity\": null,\n            \"CurrentCount\": 397\n        },\n        {\n            \"Id\": \"c1ce77c4-bd1a-42ae-901f-fc3e534c55b8\",\n            \"Name\": \"2nd Group 2026\",\n            \"Description\": \"string\",\n            \"Year\": 2026,\n            \"StartDate\": \"2026-01-29\",\n            \"MaxCapacity\": null,\n            \"CurrentCount\": 171\n        },\n        {\n            \"Id\": \"4cde4e9d-c18f-4dfe-b556-99cd8e8146c1\",\n            \"Name\": \"group 5 assignment\",\n            \"Description\": \"group 5 assignment\",\n            \"Year\": 2026,\n            \"StartDate\": \"2026-03-03\",\n            \"MaxCapacity\": 1000,\n            \"CurrentCount\": 336\n        },\n        {\n            \"Id\": \"1deae17a-c67a-4bb0-bdeb-df0fc9e2e526\",\n            \"Name\": \"Group A\",\n            \"Description\": \"Mexico, South Africa, South Korea, TBD\",\n            \"Year\": 2026,\n            \"StartDate\": \"2026-03-24\",\n            \"MaxCapacity\": 10000,\n            \"CurrentCount\": 5\n        },\n        {\n            \"Id\": \"b0664443-c8a4-4a36-a87c-6ac33c6058bc\",\n            \"Name\": \"Group T\",\n            \"Description\": \"string\",\n            \"Year\": 2026,\n            \"StartDate\": \"2026-01-29\",\n            \"MaxCapacity\": null,\n            \"CurrentCount\": 59\n        },\n        {\n            \"Id\": \"3203b7cf-a450-4d5a-b26b-3f2451623118\",\n            \"Name\": \"ndosi\",\n            \"Description\": \"ndosi tezting\",\n            \"Year\": 2026,\n            \"StartDate\": \"2026-03-12\",\n            \"MaxCapacity\": 155,\n            \"CurrentCount\": 5\n        },\n        {\n            \"Id\": \"e07f20cf-cd6c-422d-92b1-55c15bef439f\",\n            \"Name\": \"Nkosi tests\",\n            \"Description\": \"\",\n            \"Year\": 2026,\n            \"StartDate\": \"2026-01-31\",\n            \"MaxCapacity\": null,\n            \"CurrentCount\": 30\n        },\n        {\n            \"Id\": \"1f49eb00-ff0d-476c-8ecc-6ff2fb53a35c\",\n            \"Name\": \"rrrr\",\n            \"Description\": \"rrrr\",\n            \"Year\": 2026,\n            \"StartDate\": \"2026-03-13\",\n            \"MaxCapacity\": 10000,\n            \"CurrentCount\": 1\n        },\n        {\n            \"Id\": \"657de153-7ad3-492c-8715-91f8adc15884\",\n            \"Name\": \"course assignment\",\n            \"Description\": \"Course assignment for Group 4 and 5\",\n            \"Year\": 2025,\n            \"StartDate\": \"2026-03-09\",\n            \"MaxCapacity\": 10000,\n            \"CurrentCount\": 1\n        }\n    ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Register User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.environment.set(\"userId\", pm.response.json().data.id);\r",
+              "pm.collectionVariables.set(\"firstName\", pm.response.json().data.firstName);\r",
+              "pm.collectionVariables.set(\"lastName\", pm.response.json().data.lastName);\r",
+              "pm.collectionVariables.set(\"email\", pm.response.json().data.email);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"firstName\": \"{{$randomFirstName}}\",\r\n  \"lastName\": \"{{$randomLastName}}\",\r\n  \"email\": \"{{$randomExampleEmail}}\",\r\n  \"password\": \"@87654321\",\r\n  \"confirmPassword\": \"@87654321\",\r\n  \"groupId\": \"{{groupId}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUri}}/register",
+          "host": [
+            "{{baseUri}}"
+          ],
+          "path": [
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login as admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set(\"adminToken\", pm.response.json().data.token);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"armin@surveycorps.com\",\r\n  \"password\": \"7thScoutCommander!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUri}}/login",
+          "host": [
+            "{{baseUri}}"
+          ],
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Approve user",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "",
+            "value": "",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUri}}/admin/users/{{userId}}/approve",
+          "host": [
+            "{{baseUri}}"
+          ],
+          "path": [
+            "admin",
+            "users",
+            "{{userId}}",
+            "approve"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update new user role to admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Role is admin\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data.role).to.eql(\"admin\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "",
+            "value": "",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"role\": \"admin\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUri}}/admin/users/{{userId}}/role",
+          "host": [
+            "{{baseUri}}"
+          ],
+          "path": [
+            "admin",
+            "users",
+            "{{userId}}",
+            "role"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set(\"userToken\", pm.response.json().data.token);\r",
+              "pm.test(\"Role is admin\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.data.user.role).to.eql(\"admin\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"{{email}}\",\r\n  \"password\": \"@87654321\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUri}}/login",
+          "host": [
+            "{{baseUri}}"
+          ],
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get profile as user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Role is admin\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.data.user.role).to.eql(\"admin\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{userToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUri}}/profile",
+          "host": [
+            "{{baseUri}}"
+          ],
+          "path": [
+            "profile"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get profile as admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Role is admin\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.data.user.role).to.eql(\"admin\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUri}}/admin/users/{{userId}}",
+          "host": [
+            "{{baseUri}}"
+          ],
+          "path": [
+            "admin",
+            "users",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete new admin user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"User deleted successfully\", function () {\r",
+              "    pm.expect(pm.response.code).to.eql(200); // 200 No Content indicates successful deletion in this API\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUri}}/admin/users/{{userId}}",
+          "host": [
+            "{{baseUri}}"
+          ],
+          "path": [
+            "admin",
+            "users",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get profile as admin after delete",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"User not found\", function() {\r",
+              "    pm.expect(pm.response.code).to.eql(404)\r",
+              "})\r",
+              "pm.test(\"Error code is NOT_FOUND\", function() {\r",
+              "    pm.expect(pm.response.json().error_code).to.eql(\"NOT_FOUND\")\r",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUri}}/admin/users/{{userId}}",
+          "host": [
+            "{{baseUri}}"
+          ],
+          "path": [
+            "admin",
+            "users",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "groupId",
+      "value": ""
+    },
+    {
+      "key": "firstName",
+      "value": ""
+    },
+    {
+      "key": "lastName",
+      "value": ""
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "profilePicture",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "userToken",
+      "value": ""
+    }
+  ]
+}
